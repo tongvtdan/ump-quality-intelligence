@@ -17,7 +17,7 @@ class TemplateValidationTests(unittest.TestCase):
         self.root = Path(self.scratch.name) / "repo"
         shutil.copytree(
             validate_template.ROOT, self.root,
-            ignore=shutil.ignore_patterns(".git", "__pycache__"),
+            ignore=shutil.ignore_patterns(*validate_template.GENERATED_DIRECTORIES),
         )
         self.bundle = self.root / "docs/specs/qia-local-reopen-example"
         self.tasks = self.bundle / "tasks.md"
@@ -66,6 +66,13 @@ class TemplateValidationTests(unittest.TestCase):
     def test_template_and_intentional_placeholders_pass(self):
         self.check()
 
+    def test_generated_markdown_is_ignored(self):
+        for directory in ("node_modules/dependency", "apps/web/dist"):
+            path = self.root / directory
+            path.mkdir(parents=True)
+            (path / "README.md").write_text("[Invalid local link](missing.md)\n")
+        self.check()
+
     def test_missing_required_readme_has_useful_error(self):
         (self.root / "README.md").unlink()
         self.check("missing required path: README.md")
@@ -84,7 +91,7 @@ class TemplateValidationTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 path = self.root / filename
                 original = path.read_bytes()
-                path.write_text("@app/AGENTS.md\n\n```text\n@AGENTS.md\n```\n")
+                path.write_text("@apps/web/AGENTS.md\n\n```text\n@AGENTS.md\n```\n")
                 self.check(f"{filename}: expected native import")
                 path.write_bytes(original)
 
@@ -100,8 +107,8 @@ class TemplateValidationTests(unittest.TestCase):
         self.append(self.root / "README.md", "\nHidden: <Unfilled Field>\n")
         self.check("wrap prose placeholders")
 
-    def test_ci_starter_mismatch(self):
-        self.replace(self.root / ".github/workflows/ci.yml.example", "lint-test-build:", "wrong-job:")
+    def test_ci_job_mismatch(self):
+        self.replace(self.root / ".github/workflows/ci.yml", "lint-test-build:", "wrong-job:")
         self.check("expected lint-test-build job")
 
     def test_link_outside_repo(self):

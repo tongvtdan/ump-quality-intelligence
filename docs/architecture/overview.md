@@ -1,6 +1,6 @@
-# Architecture overview (proposed)
+# Architecture overview
 
-Status: **proposed**, not decided. No code exists yet. Each decision below becomes an ADR in `docs/adr/` when Dan accepts it or a spike settles it. Starting recommendation, with the alternatives that were considered.
+Dan approved the base stack on 1 December 2026. M0 establishes the workspace and build and test commands. Implementation choices for later features remain open as marked below.
 
 ## Principles
 
@@ -10,15 +10,15 @@ Status: **proposed**, not decided. No code exists yet. Each decision below becom
 4. **Conservative by default.** Missing or unparseable limits give `OPEN`, never `OK`.
 5. **Own your data format.** A versioned project file that can be saved, opened, diffed, and exchanged with other UMP tools.
 
-## Proposed stack
+## Stack
 
 | Layer | Choice | Alternatives considered | Decision state |
 | --- | --- | --- | --- |
-| Language | TypeScript, strict | Plain JS as in QC Assistant | Recommended. The characteristic model is the contract. Types protect it. |
-| Package manager and layout | pnpm workspace monorepo | Single package | Recommended. Enforces the pure-core boundary. |
-| UI | React 19 + Vite | Svelte, vanilla | Recommended for continuity with ported interaction code. Open to change. |
+| Language | TypeScript, strict | Plain JS as in QC Assistant | Approved. Core and web have separate compiler settings. |
+| Package manager and layout | pnpm workspace monorepo | Single package | Approved. Node and pnpm versions are pinned. |
+| UI | React 19 + Vite | Svelte, vanilla | Approved. The browser shell lives in `apps/web`. |
 | State | Feature-scoped stores around the core | One flat `App.jsx` state | Rewrite. Choose the library in the first UI ADR. |
-| Tests | Vitest for core and export, Playwright for browser flows | Ad hoc Node scripts | Recommended. |
+| Tests | Vitest for core and export, Playwright for browser flows | Ad hoc Node scripts | Approved. M0 runs Vitest. Add Playwright with the first browser workflow. |
 | PDF render and text | `pdfjs-dist` (Apache-2.0) | | Keep. |
 | PDF export | `pdf-lib` (MIT), with a fallback plan | | Keep, review maintenance risk. |
 | Spreadsheet | Decide by spike: SheetJS CE or ExcelJS | | **Open.** Spike on template fidelity. |
@@ -77,14 +77,13 @@ Entered only by explicitly sharing a project. Requirements, to be settled before
 - Every core function has table-driven tests built from the cases in `docs/specs`.
 - Export tests open the produced PDF and XLSX and assert on content, not on file size.
 - A local-mode test fails on any outbound network request.
-- CI runs lint, type-check, unit tests, and a build. Browser flows run in Playwright.
+- M0 CI runs type-checking, unit tests, and a build. Browser flows will run in Playwright as they are implemented.
 
 ## Open architecture decisions
 
 | Decision | Needed before | Owner |
 | --- | --- | --- |
 | Spreadsheet template library by spike | M3 customer template work | Dan, with spike evidence |
-| TypeScript monorepo layout | first code | Dan |
 | Project file format (`.qiproj`) | persistence work | Dan |
 | UI state approach | first UI slice | Dan |
 | Cloud sharing model | any cloud work | Dan |

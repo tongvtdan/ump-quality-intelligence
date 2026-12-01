@@ -6,25 +6,26 @@ All coding agents use this file. Before editing a subdirectory, read the applica
 
 | Field | Value |
 | --- | --- |
-| Code source and implementation root | `https://github.com/tongvtdan/ump-quality-intelligence.git`, at the root of this checkout. Application code will live under `apps/` and `packages/` (none yet). `app/` holds only a placeholder guide. |
+| Code source and implementation root | `https://github.com/tongvtdan/ump-quality-intelligence.git`, at the root of this checkout. Application code lives under `apps/` and `packages/`. |
 | Current PRD or brief | [PRD.md](PRD.md). Execution roadmap in [SPEC.md](SPEC.md). |
 | Purpose and user | UMP Quality Intelligence Assistant (QIA) is an open-source, local-first drawing ballooning and FAI report builder for quality engineers and small manufacturers. It is a fresh rewrite of the private QC Assistant app and a member of the UMP ecosystem next to Quote Intelligence. Owner: Dan Tong. |
-| Stack and runtime versions | Proposed, not decided: TypeScript, React 19, Vite, pnpm workspace, Vitest, Playwright. See [architecture](docs/architecture/overview.md). Documentation checks need Python 3 only. |
-| Implementation and test locations | None yet. Planned: `packages/core` (pure logic), `packages/export`, `packages/capture-ocr`, `apps/web`, `fixtures/synthetic`. |
+| Stack and runtime versions | Approved: strict TypeScript, React 19, Vite, pnpm workspace, Vitest, and Playwright for the first browser workflow. Use Node.js 24.22.0 and pnpm 11.8.0 through Corepack. See the [architecture](docs/architecture/overview.md). Documentation checks need Python 3 only. |
+| Implementation and test locations | Browser shell in `apps/web`, pure logic and tests in `packages/core`, and test data in `fixtures/synthetic`. Export and capture/OCR packages are planned. |
 | Data or interface boundaries | Default mode is offline and client-side. Optional cloud sync (Supabase) is a separate adapter that loads only when a project is shared. Exchange with Quote Intelligence is by versioned JSON files ([integration notes](docs/ecosystem-integration.md)). |
 | Constraints | Open source: no private data, secrets, customer drawings, customer templates, or internal org references in the repo ([hygiene](docs/open-source-hygiene.md)). Licensed MIT (see `LICENSE`). Do not change the license or add per-file license headers without Dan's approval. Do not push, open issues, or open PRs without Dan's confirmation. The read-only sources are the QC Assistant checkout and the `ump-quote-intelligence` repository. |
 
 ## Commands
 
-Record verified commands only. No application exists yet, so build and test operations are inapplicable until the first code lands.
+Run the workspace commands from the repository root.
 
 | Operation | Working directory | Command |
 | --- | --- | --- |
-| Install | `.` | Inapplicable until a workspace exists |
-| Analyze or lint | `.` | Inapplicable until a workspace exists |
-| Targeted test (documentation) | `.` | `python3 scripts/validate_template.py` and `python3 -m unittest discover -s tests -v` (verified 1 December 2026) |
-| Run locally | `.` | Inapplicable |
-| Build | `.` | Inapplicable |
+| Install | `.` | `corepack pnpm install --frozen-lockfile` |
+| Type-check | `.` | `corepack pnpm typecheck` |
+| Application tests | `.` | `corepack pnpm test` |
+| Documentation checks | `.` | `python3 scripts/validate_template.py` and `python3 -m unittest discover -s tests -v` |
+| Run locally | `.` | `corepack pnpm dev` |
+| Build | `.` | `corepack pnpm build` |
 
 ## Product rules
 

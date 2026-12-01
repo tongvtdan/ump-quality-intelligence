@@ -4,7 +4,7 @@ Open-source, local-first drawing ballooning and first article inspection (FAI) r
 
 Part of the UMP ecosystem, alongside [Quote Intelligence](docs/ecosystem-integration.md).
 
-> **Status: documentation phase. There is no application code yet.** This repository is a fresh rewrite of an earlier private app, QC Assistant. M0 sets up the workspace, CI, and synthetic fixtures. M1 ports the tested inspection logic. See the [roadmap](SPEC.md#roadmap) and [open decisions](PROJECT_STATE.md#open-decisions).
+> **Status: M0 foundation.** The workspace includes a minimal browser shell, a pure TypeScript core, and synthetic test data. M1 starts with inspection limits and status. See the [roadmap](SPEC.md#roadmap) and [project state](PROJECT_STATE.md).
 
 ## What it will do
 
@@ -21,7 +21,7 @@ Read the [product requirements](PRD.md) for the full scope and non-goals.
 | --- | --- |
 | Understand the product and its limits | [PRD](PRD.md) |
 | See milestones and what is next | [SPEC and roadmap](SPEC.md) |
-| See the proposed technical design | [Architecture overview](docs/architecture/overview.md) |
+| See the stack and technical design | [Architecture overview](docs/architecture/overview.md) |
 | See what is reused from QC Assistant, and how | [Review](docs/reference/qc-assistant-review.md) and [reuse map](docs/reference/reuse-map.md) |
 | See how it fits with Quote Intelligence | [Ecosystem integration](docs/ecosystem-integration.md) |
 | Check licenses, private data, and release readiness | [Open-source hygiene](docs/open-source-hygiene.md) |
@@ -46,6 +46,19 @@ Codex reads [AGENTS.md](AGENTS.md) directly. [Claude Code](CLAUDE.md) and [Gemin
 
 The [local-reopen walkthrough](examples/qia-local-reopen.md) and its [spec bundle](docs/specs/qia-local-reopen-example/requirements.md) use a hypothetical QIA bug to show how to write a task and record evidence.
 
+## Run the local shell
+
+Use Node.js 24.22.0 with Corepack. The root manifest pins pnpm.
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Open the local URL Vite prints. The page displays “Quality Intelligence Assistant.”
+
+Run `corepack pnpm typecheck`, `corepack pnpm test`, and `corepack pnpm build` for the same application checks configured in [GitHub Actions](.github/workflows/ci.yml).
+
 ## Check the documentation
 
 From the repository root:
@@ -56,7 +69,7 @@ python3 -m unittest discover -s tests -v
 git diff --check
 ```
 
-These commands check documents, links, and spec-bundle rules. The opt-in [application CI starter](.github/workflows/ci.yml.example) will be configured for the real stack when the first code lands. Application checks will be added then.
+These commands check documents, links, and spec-bundle rules.
 
 ## License
 

@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """Validate QIA documentation without installing packages."""
 
+from os import walk
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+GENERATED_DIRECTORIES = {".git", "__pycache__", "node_modules", "dist", "coverage"}
+APPLICATION_CI = ".github/workflows/ci.yml"
 REQUIRED = (
     "AGENTS.md", "CODEX.md", "CLAUDE.md", "GEMINI.md", "CHAT_NAMING.md", "PROJECT_STATE.md",
     "SHORTCUTS.md", "SPEC.md", "DESIGN.md", "WORKFLOW.md", "README.md",
-    "app/AGENTS.md", "docs/delivery/reusable-requests.md",
+    "apps/web/AGENTS.md", "docs/delivery/reusable-requests.md",
     "docs/delivery/development-team.md", "examples/qia-local-reopen.md",
     "karpathy-guidelines/SKILL.md", "karpathy-guidelines/references/examples.md",
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug_report.md",
-    ".github/ISSUE_TEMPLATE/feature_request.md", ".github/workflows/ci.yml.example",
+    ".github/ISSUE_TEMPLATE/feature_request.md", APPLICATION_CI,
     ".github/workflows/validate-template.yml", "scripts/validate_template.py",
     "docs/specs/README.md", "docs/automation.md",
     "docs/specs/qia-local-reopen-example/requirements.md",
@@ -260,9 +263,12 @@ def validate(root=ROOT):
             lines = without_inline_code(body).splitlines()
             if not any(line.rstrip() in {"@AGENTS.md", "@./AGENTS.md"} for line in lines):
                 errors.append(f"{filename}: expected native import of root AGENTS.md")
-    docs = sorted(p for p in root.rglob("*.md") if ".git" not in p.relative_to(root).parts)
+    docs = []
+    for directory, subdirectories, filenames in walk(root):
+        subdirectories[:] = [name for name in subdirectories if name not in GENERATED_DIRECTORIES]
+        docs.extend(Path(directory) / name for name in filenames if name.endswith(".md"))
     link_count = 0
-    for path in docs:
+    for path in sorted(docs):
         relative = path.relative_to(root)
         text = path.read_text(encoding="utf-8")
         body, open_fence = prose(text)
@@ -294,17 +300,17 @@ def validate(root=ROOT):
             errors.append(f"{relative}: wrap prose placeholders in code spans so Markdown preserves them")
 
     bundle_count = feature_specs(root, errors)
-    starter = root / ".github/workflows/ci.yml.example"
+    application_ci = root / APPLICATION_CI
     workflow = root / "WORKFLOW.md"
-    if starter.is_file() and workflow.is_file():
-        if "lint-test-build:" not in starter.read_text(encoding="utf-8"):
-            errors.append("CI starter: expected lint-test-build job")
-        for reference in (".github/workflows/ci.yml.example", ".github/workflows/ci.yml", "lint-test-build"):
+    if application_ci.is_file() and workflow.is_file():
+        if "lint-test-build:" not in application_ci.read_text(encoding="utf-8"):
+            errors.append("Application CI: expected lint-test-build job")
+        for reference in (APPLICATION_CI, "lint-test-build"):
             if reference not in workflow.read_text(encoding="utf-8"):
                 errors.append(f"WORKFLOW.md: missing CI reference: {reference}")
         readme = root / "README.md"
-        if readme.is_file() and ".github/workflows/ci.yml.example" not in readme.read_text(encoding="utf-8"):
-            errors.append("README.md: missing CI starter reference")
+        if readme.is_file() and APPLICATION_CI not in readme.read_text(encoding="utf-8"):
+            errors.append("README.md: missing application CI reference")
 
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)

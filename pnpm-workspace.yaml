@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  # esbuild uses its prebuilt binary from the platform package.
+  esbuild: false

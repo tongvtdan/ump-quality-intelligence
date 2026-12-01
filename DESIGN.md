@@ -1,10 +1,10 @@
 # UI and interaction guide
 
-Status: direction only. No interface exists yet, and tokens are not chosen. This guide records what carries over from QC Assistant and what is still open. Technical architecture for a feature belongs in its [feature bundle](docs/specs/README.md).
+The local shell is available. UI direction for the drawing workspace is recorded here, and design tokens are still open. Technical architecture for a feature belongs in its [feature bundle](docs/specs/README.md).
 
 | Decision | Project reference |
 | --- | --- |
-| Primary screen and user action | The drawing workspace: a PDF canvas with balloons beside a characteristics table, then an export step. First action is uploading a drawing. Routes and component paths are decided when the first UI slice starts (planned under `apps/web`). |
+| Primary screen and user action | The drawing workspace: a PDF canvas with balloons beside a characteristics table, then an export step. First action is uploading a drawing. Choose routes and component paths in `apps/web` when the first UI slice starts. |
 | Components and design tokens | None yet. Rule carried over: define colors, type, and spacing once as CSS custom properties and reference them as `var(--token)`. Never inline raw values. QC Assistant's palette (red balloons, blue focus, neutral canvas) is a starting reference only. Re-derive tokens so the product sits well next to Quote Intelligence. |
 | Interaction and copy | Dense, engineering-native, keyboard-first. Single-key tool shortcuts (balloon, select, pan, text capture), arrow keys through table rows, `Esc` cancels. Plain shop language: "balloon", "characteristic", "sample", "nominal", "tolerance". Status words are exactly `OPEN`, `OK`, `NG`, and rollup `PASS`, `OPEN`, `FAIL`. |
 | Supported layouts and accessibility | Desktop first, with a usable tablet layout for inspection at the machine. Never rely on color alone for status: pair color with the status word. All dialogs close on `Esc` and suppress background shortcuts while open. Verify at least: keyboard-only balloon placement, screen-reader names for table fields, and contrast of status colors. |

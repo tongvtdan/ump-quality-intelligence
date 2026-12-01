@@ -1,0 +1,23 @@
+[
+  {
+    "case": "missing limits",
+    "lowerLimit": null,
+    "upperLimit": null,
+    "measurement": 10,
+    "expectedStatus": "OPEN"
+  },
+  {
+    "case": "exactly at upper limit",
+    "lowerLimit": 9.5,
+    "upperLimit": 10.5,
+    "measurement": 10.5,
+    "expectedStatus": "OK"
+  },
+  {
+    "case": "above upper limit",
+    "lowerLimit": 9.5,
+    "upperLimit": 10.5,
+    "measurement": 10.6,
+    "expectedStatus": "NG"
+  }
+]

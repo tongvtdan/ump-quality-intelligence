@@ -110,4 +110,4 @@ Accounts as a requirement, mandatory cloud storage, collaboration, drawing revis
 
 ## 10. Open questions
 
-See [project state](PROJECT_STATE.md#open-decisions) for the stack, project file format, hosting and support model, and who reviews first article inspection output.
+See the [architecture](docs/architecture/overview.md) for the approved stack and [project state](PROJECT_STATE.md#open-decisions) for the project file format, hosting and support model, and first article inspection reviewers.

@@ -6,7 +6,7 @@ Start with the authorized request. A local change can go from a request to a rev
 | --- | --- |
 | Tracking | GitHub repository `tongvtdan/ump-quality-intelligence` with [GitHub Project #17](https://github.com/users/tongvtdan/projects/17). The project's Status field and options have not been read yet, so they are unconfirmed. Until Dan confirms, work from local requests and do not create issues or change board state. |
 | Base branch | `main` for new work. Do not push or open a PR without Dan's confirmation. |
-| Required checks and reviewers | Today: the **Validate template** documentation check. Add the application check when the first code lands. A change to inspection math or exports needs a second reviewer. No branch protection has been verified. |
+| Required checks and reviewers | Run **Validate template** and the application CI commands for workspace changes. The first hosted application run is pending. A change to inspection math or exports needs a second reviewer. No branch protection has been verified. |
 
 ## Branch ownership
 
@@ -37,7 +37,7 @@ These boundary and exit-status checks draw on the reported [AFK Pilot case study
 
 When authorized, open a draft PR, link the actual issue, and move it to the configured review state when ready. Close the issue after acceptance and merge or explicit acceptance under project policy. Preserve branch protection, CI and human-review requirements. Require all configured checks to pass and at least one approval unless the owner explicitly allows solo merge. Mandatory human reviews still apply. Changes involving sensitive data, payments, entitlements, notifications, migrations, hardware or user-affecting AI decisions require human review. Keep existing protected-execution controls intact.
 
-For application CI, configure the runtime, working directory, real commands and base branch in [.github/workflows/ci.yml.example](.github/workflows/ci.yml.example), rename it to `.github/workflows/ci.yml`, and verify the `lint-test-build` job before requiring it. Record the actual required checks here.
+The [application workflow](.github/workflows/ci.yml) uses the pinned Node and pnpm versions for frozen installation, type-checking, tests, and a build. Verify the hosted `lint-test-build` job before requiring it. The [documentation workflow](.github/workflows/validate-template.yml) runs independently.
 
 For a release involving multiple components, keep one ordered checklist for the candidate. For each component record its dependency, command or manual step, expected result, observed result, and evidence. Stop at a failed required step. Release assessment reports readiness. Publishing requires release authority.
 

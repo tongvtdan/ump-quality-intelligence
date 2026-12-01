@@ -4,13 +4,31 @@ Audit of what must be settled or removed before this repository, or any code por
 
 ## License
 
-**MIT**, chosen by Dan Tong on 1 December 2026 ([LICENSE](../LICENSE), copyright 2026 Dan Tong). The review had recommended Apache-2.0 for its patent grant. Dan chose MIT for simplicity and low contributor friction. All direct dependencies are MIT, ISC, or Apache-2.0, so they can be distributed under MIT. The Apache-2.0 packages (pdf.js, Tesseract.js, SheetJS CE, Playwright) still require their license and NOTICE text in `THIRD_PARTY_NOTICES.md`.
+**MIT**, chosen by Dan Tong on 1 December 2026 ([LICENSE](../LICENSE), copyright 2026 Dan Tong) and recorded in the workspace manifests. Include third-party license and applicable NOTICE texts for distributed dependencies.
 
-Still to do: add the SPDX identifier `MIT` to package manifests, and decide the trademark stance for "UMP" and the QIA name.
+The trademark stance for "UMP" and the QIA name is open.
 
 ## Dependency licenses
 
-QC Assistant's direct dependencies, as installed:
+### QIA workspace
+
+Direct dependencies below use the unpacked file sizes measured on macOS arm64. The production shell build emits 223 kB of JavaScript (69 kB gzipped). Only React, React DOM, and their runtime dependencies contribute to that bundle.
+
+| Package | Version | License | Use | Unpacked size |
+| --- | --- | --- | --- | --- |
+| `react` | 19.3.1 | MIT | Browser runtime | 179 kB |
+| `react-dom` | 19.3.1 | MIT | Browser runtime | 8.07 MB |
+| `@types/react` | 19.3.3 | MIT | Type-checking | 408 kB |
+| `@types/react-dom` | 19.3.0 | MIT | Type-checking | 33 kB |
+| `typescript` | 7.0.2 | Apache-2.0 | Type-checking | 2.50 MB plus native binary |
+| `vite` | 7.3.8 | MIT | Development and builds | 2.25 MB |
+| `vitest` | 5.1.2 | MIT | Tests | 2.91 MB |
+
+The 41 packages installed on macOS arm64 use MIT, ISC, BSD-3-Clause, or Apache-2.0. Vite 7 avoids the required MPL-2.0 CSS dependency introduced in Vite 8. Review the full lockfile, including other platform variants, for release.
+
+### QC Assistant reference
+
+Direct dependencies from the source baseline:
 
 | Package | Version | License | Used for | Notes |
 | --- | --- | --- | --- | --- |
@@ -26,7 +44,7 @@ QC Assistant's direct dependencies, as installed:
 | `lucide-react` | 0.468.0 | ISC | Icons | |
 | `playwright` | 1.61.1 | Apache-2.0 | Screenshots and browser checks | Dev only. |
 
-No GPL, AGPL, or other copyleft package was found among direct dependencies. Transitive dependencies were not audited. Before release run a license scan over the lockfile and attach the result to the release record.
+No GPL, AGPL, or other copyleft package was found among the direct dependencies in the source baseline. Before release run a license scan over the QIA lockfile and attach the result to the release record.
 
 Action items:
 

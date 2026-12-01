@@ -4,16 +4,17 @@ Update this record when another session needs to continue. A finished one-step c
 
 | Field | Current work |
 | --- | --- |
-| Updated / environment | 2 December 2026, Dan's Mac, local QIA checkout |
-| Goal and authorized scope | Align QIA documentation and validator fixtures, audit the QC Assistant baseline read-only, and prepare a sanitized local candidate. Dan's confirmation is required for a push, issue, or PR. |
-| Active task and writer | QIA documentation and source hygiene cleanup. Codex wrote and checked the local changes. |
-| Candidate | This sanitized documentation snapshot is based directly on `main` at `743e553`. |
-| Changed / decided | Aligned naming and milestones, replaced the starter examples with a hypothetical QIA local-reopen scenario, removed known private source references and the absolute checkout path, and documented human ownership of branch creation. |
-| Evidence | Checked QC Assistant `e22fb30` using Git's tracked tree and package metadata. A targeted scan of the original setup history found private source labels, so the sanitized snapshot uses the clean `main` base. Documentation validation and all 40 validator tests passed. |
-| Blocker or decision | Dan's stack decision is needed to start the M0 workspace. The project file format is a separate M2 decision. |
-| Next action | Confirm the proposed stack so the M0 workspace layout, runtime, and first CI checks can be specified. Run the full release scan on the candidate selected for publication. |
+| Updated / environment | 1 December 2026, Dan's Mac, local QIA checkout |
+| Goal and authorized scope | Record Dan's stack approval and set up the M0 workspace, build, tests, and application CI. External writes require Dan's confirmation. |
+| Active task and writer | M0 foundation. Codex implemented and self-reviewed the local workspace changes. |
+| Candidate | M0 foundation on `develop`, based on `c4ec726`. |
+| Changed / decided | Dan approved strict TypeScript, pnpm, React 19, Vite, Vitest, and Playwright. M0 includes a web shell, separate pure core, synthetic inspection cases, a frozen lockfile, and CI commands. Playwright is planned for the first browser workflow. |
+| Evidence | On macOS arm64 with Node 24.22.0 and pnpm 11.8.0, a fresh workspace copy passed frozen installation from a populated store, `corepack pnpm typecheck`, `corepack pnpm test` (1 fixture coverage test), and `corepack pnpm build`. This fixture check verifies status coverage. M1 will verify the calculations. |
+| Browser and docs | Chrome rendered the shell through `corepack pnpm dev` and Vite's production preview. `python3 scripts/validate_template.py`, `python3 -m unittest discover -s tests -v` (41 tests), and `git diff --check` passed. |
+| Pending | First hosted application CI run. The `.qiproj` format is a separate M2 decision. |
+| Next action | Start M1 with limits and status in `packages/core` using the [reuse map](docs/reference/reuse-map.md) and synthetic cases. Verify that missing limits and incomplete in-spec samples remain `OPEN`, a complete boundary sample is `OK`, and out-of-limit samples are `NG`. |
 
-**Resume prompt.** Read [AGENTS.md](AGENTS.md), the [roadmap](SPEC.md#roadmap), and the [architecture proposal](docs/architecture/overview.md). Compare the branch, HEAD, and working-tree diff with this record. Recheck affected evidence if they differ. Work from Dan's actual stack decision when preparing the M0 workspace task. Success for the task is a proposed workspace with an install command, one real validation command, and a matching CI job.
+**Resume prompt.** Read [AGENTS.md](AGENTS.md), the [roadmap](SPEC.md#roadmap), and the [architecture](docs/architecture/overview.md). Compare the branch, HEAD, and working-tree diff with this record. Recheck affected evidence if they differ. For M1, check the strip list before porting code or tests from the read-only source. Get a second reviewer for inspection math as required by [WORKFLOW.md](WORKFLOW.md).
 
 ## Open decisions
 
@@ -23,7 +24,7 @@ Update this record when another session needs to continue. A finished one-step c
 | 2 | **License.** | **Decided: MIT** (Dan, 1 December 2026). `LICENSE` committed. | Done. |
 | 3 | **Ownership of ported code.** | **Confirmed by Dan, 1 December 2026:** it is his code. | Porting may start at M1 once the strip list is applied. |
 | 4 | **Tracker.** [GitHub Project #17](https://github.com/users/tongvtdan/projects/17). | **Confirmed by Dan, 1 December 2026.** Status field options still unread. | Read the options before creating issues. |
-| 5 | **Stack.** TypeScript, pnpm monorepo, React, Vitest, Playwright. | Accept, with the spreadsheet library decided by spike. [Architecture](docs/architecture/overview.md) | Blocks M0 workspace setup. |
+| 5 | **Stack.** TypeScript, pnpm monorepo, React 19, Vite, Vitest, Playwright. | **Approved by Dan on 1 December 2026.** [Architecture](docs/architecture/overview.md) | Spreadsheet library remains a separate spike. |
 | 6 | **Project file format** (`.qiproj`). | Accept a zip of JSON plus the original PDF. | Blocks local persistence design. |
 | 7 | **Hosting and support model.** Pure open-source, or a hosted edition later. | Defer. Start pure open-source, local-first. | Affects license choice if a hosted edition is planned. |
 | 8 | **Security and conduct contacts.** | **Decided:** hello@dantino.vn for both. | Done. |

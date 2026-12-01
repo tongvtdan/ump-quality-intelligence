@@ -8,7 +8,7 @@ Product scope is in the [PRD](PRD.md). Porting waves are in the [reuse map](docs
 
 | Milestone | Outcome | Depends on | Status |
 | --- | --- | --- | --- |
-| M0 Foundation | Documentation, MIT license, QIA short name, workspace, CI, and synthetic fixtures | Stack decision in [project state](PROJECT_STATE.md#open-decisions) | In progress (documentation, license, and short name in place) |
+| M0 Foundation | Documentation, MIT license, QIA short name, workspace, CI, and synthetic fixtures | Approved [stack](docs/architecture/overview.md#stack) | In progress (workspace and CI configuration in place, hosted application CI pending) |
 | M1 Trust core | Ported and tested limits, status, parsing, units, occurrences, balloon geometry, sample entry (wave 1) | M0 workspace | Not started |
 | M2 Local product | PDF viewer, manual ballooning, characteristics table, measurements, local save and project file, ballooned PDF and basic workbook | M1 | Not started |
 | M3 Customer fidelity | AS9102 forms 1 to 3, customer template mapping, batch export, spreadsheet-library spike (wave 2) | M2 | Not started |
