@@ -48,4 +48,13 @@ These come from QC Assistant and are non-negotiable unless Dan changes them in t
 - Investigations and reviews are read-only unless the request also authorizes changes. Keep one writer per shared artifact. Commits, external writes, delegation, merges, and releases follow the authority of the task and project protections.
 - Agents may only recommend a branch name and base. Branch creation is human-owned, including local, remote, and temporary branches and branches created through worktree commands. Follow the [branch ownership rule](WORKFLOW.md#branch-ownership).
 - Push back on work that does not improve trust, export fidelity, or time to first report. Examples of weak work: settings screens before the core workflow, AI auto-ballooning before the math is proven, cloud sync before local mode is solid.
-- Report what changed, the candidate checked, commands and results, and pending checks. Record unfinished work in [project state](PROJECT_STATE.md) for another session. Keep secrets and private user data out of evidence.
+
+## End-of-turn summary and next prompt
+
+Close each completed project turn with these sections:
+
+1. **Summary.** State the outcome, what changed, and the checks and results. Include the branch or commit when relevant and call out any blockers or pending checks.
+2. **Recommended next step.** Pick one concrete task from the current work or roadmap and briefly explain why it comes next. If the project has no useful follow-up, say so.
+3. **Prompt for the next turn.** Give Dan a short, copy-ready prompt for that task. Include the project context needed to start, the scope, and how to verify success. Use a blockquote for the prompt. If a decision or approval is pending, ask for it in the prompt and keep protected actions subject to the existing workflow.
+
+When work must carry over, update the [project state](PROJECT_STATE.md) with the evidence and resume prompt. Keep secrets and private data out of the summary and prompt.

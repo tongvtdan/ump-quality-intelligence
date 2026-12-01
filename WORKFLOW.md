@@ -29,7 +29,7 @@ Use the current checkout when the work is authorized there. If the task needs a 
 2. Implement one verifiable change. Use the closest meaningful test plus a check that exercises the affected boundary end to end. State which components were real and which were simulated.
 3. Record the candidate, working directory, command, exit status, and expected versus observed result. A command that exits nonzero fails even if its summary lists passing tests. Give each acceptance criterion a verdict of PASS, FAIL or PENDING. A missing manual, hardware or external check stays PENDING.
 4. If a check passes while the reported symptom persists, collect an observation that distinguishes possible causes. For a balloon that moves on reopen, compare the saved normalized coordinates with the restored coordinates and their rendered position.
-5. Return the diff, acceptance evidence, unresolved findings and any decision needed. An unavailable required review stays PENDING. Describe who actually reviewed the change. Use the [handoff record](PROJECT_STATE.md) when work continues in another session.
+5. Return the diff, acceptance evidence, unresolved findings and any decision needed. An unavailable required review stays PENDING. Describe who actually reviewed the change. Follow the [end-of-turn summary and next prompt](AGENTS.md#end-of-turn-summary-and-next-prompt) instructions and use the [handoff record](PROJECT_STATE.md) when work continues in another session.
 
 These boundary and exit-status checks draw on the reported [AFK Pilot case study](https://github.com/phuryn/product-engineering/blob/65444f5140579916b965b8ee157e28728340a518/CASE-STUDIES.md#afk-pilot).
 
