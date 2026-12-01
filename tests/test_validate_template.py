@@ -19,7 +19,7 @@ class TemplateValidationTests(unittest.TestCase):
             validate_template.ROOT, self.root,
             ignore=shutil.ignore_patterns(".git", "__pycache__"),
         )
-        self.bundle = self.root / "docs/specs/trail-log-offline-save"
+        self.bundle = self.root / "docs/specs/qia-local-reopen-example"
         self.tasks = self.bundle / "tasks.md"
 
     def check(self, expected=None):
@@ -131,7 +131,7 @@ class TemplateValidationTests(unittest.TestCase):
     def test_cross_bundle_requirement_is_rejected(self):
         self.replace(
             self.tasks, "[R1](requirements.md#r1)",
-            "[R1](../trail-log-offline-save/requirements.md#r1)", 1,
+            f"[R1](../{self.bundle.name}/requirements.md#r1)", 1,
         )
         self.check("invalid requirement reference R1")
 

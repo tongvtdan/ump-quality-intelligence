@@ -1,31 +1,21 @@
 # Chat naming
 
-Adopt this convention only if the owner wants numbered chat titles. Keep identity, confirmation evidence and assignments in the project record below, or link the existing authoritative ledger. Naming never authorizes creating, messaging, moving, or bulk-renaming chats.
+QIA uses numbered chat titles. Keep identity, confirmation evidence, and assignments in the project record below, or link to the authoritative ledger. Naming never authorizes creating, messaging, moving, or bulk-renaming chats.
 
 ## Project configuration
 
-For a new project, start with the project record unresolved. Ask the owner to confirm a missing prefix once when supported naming tools and sufficient inventory are otherwise available. Save the answer and its source in the project record. Never infer a prefix from a directory, repository, example, or product name.
+Use `QIA-NN | <Task or Subsystem>`. This project uses one counter across all environments and records the environment separately in the ledger. Preserve valid existing titles and assigned numbers.
 
-Each project owns one counter across platforms. Preserve a valid existing title and its assigned number.
+For a task focused on a verified GitHub issue, use `QIA-NN | #<issue> <Task or Subsystem>`. Qualify it as `owner/repo#<issue>` if the repository is ambiguous. The chat sequence remains independent of issue and task IDs.
 
-Use `<PREFIX>-<PLATFORM>-<NN> | <Task or Subsystem>`.
-
-For a task focused on a verified GitHub issue, include it in the task portion: `<PREFIX>-<PLATFORM>-<NN> | #<issue> <Task or Subsystem>`. Qualify it as `owner/repo#<issue>` if the repository is ambiguous. The chat sequence remains independent of issue/task IDs. Do not invent an issue link or rename unrelated history.
-
-| Actual environment | Marker |
-| --- | --- |
-| Codex | X |
-| ChatGPT Chat | C |
-| ChatGPT Work | W |
-
-Other tools require an owner-confirmed marker before assignment. Never choose the marker from the subject of the task. If identity, environment, title access, or safe numbering cannot be verified, silently skip naming and continue substantive work. Explain a limitation only if asked.
+If identity, environment, title access, or safe numbering cannot be verified, silently skip naming and continue substantive work. Explain a limitation only if asked.
 
 Projectless chats use a concise descriptive title with no prefix or sequence.
 
 ## Project record
 
-- Project / confirmed prefix: UNCONFIRMED.
-- Confirmation source / date: pending.
+- Project / confirmed prefix: QIA (Quality Intelligence Assistant).
+- Confirmation source / date: Dan Tong in the project chat, 1 December 2026: "QIA-NN is ok".
 - Linked platforms, hosts and inventory coverage: unknown until checked.
 - Existing authoritative ledger (if any): unconfigured.
 
@@ -50,15 +40,13 @@ Do not read credentials, use private web APIs, or write app databases to obtain 
 
 ## Fictional example
 
-The example owner has confirmed TL for the fictional Trail Log project. This is not a prefix assignment for a project created from this template.
+These hypothetical titles use the Quality Intelligence Assistant’s confirmed `QIA-NN | <Task>` format. All environments draw from the same project counter.
 
 | Assignment | Environment | Meaning |
 | --- | --- | --- |
-| TL-X-01 \| Offline Checklist | Codex | First assigned task |
-| TL-C-02 \| Activation Experiment | ChatGPT Chat | Shared project counter |
-| TL-W-03 \| Export Acceptance | ChatGPT Work | Shared project counter |
-| TL-X-04 \| Restart Persistence | Codex | Next candidate after checking all recorded assignments |
+| QIA-01 \| Inspection Limits | Codex | First example assignment |
+| QIA-02 \| Drawing Ballooning | ChatGPT Chat | Shared project counter |
+| QIA-03 \| FAI Workbook Export | ChatGPT Work | Shared project counter |
+| QIA-04 \| Reopen a Local Project | Codex | Next candidate after checking all recorded assignments |
 
-Renaming the first task after an authorized scope correction keeps 01. Discovering an archived TL-C-07 assignment makes 08 the next candidate even if 05 and 06 are absent from the available listing. The examples are not an inventory.
-
-See the [worked example](examples/trail-log.md#chat-naming-example) for confirmation and conflict cases.
+Renaming the first task after an authorized scope correction keeps `01`. If the inventory later reveals an archived `QIA-07 | AS9102 Form Mapping` assignment and `07` is the highest recorded number, `08` becomes the next candidate even if `05` and `06` are absent from the available listing.

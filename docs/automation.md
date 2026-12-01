@@ -35,9 +35,9 @@ Use ordinary CI for deterministic checks. Use an agent when interpreting logs or
 - Suggested budget: five minutes per run and an owner-selected overall expiry.
 - Stop: PR merged/closed, owner cancels, or expiry is reached. Record unavailable evidence as PENDING.
 
-## Example output: fictional Trail Log
+## Hypothetical QIA output
 
-Illustrative report, not an executed run: offline-save task T2 cannot yet proceed because T1's failed-save reproduction has no recorded evidence. Recommended next action: reproduce the save failure and record the checked candidate and result. No actual finding, repository access, or notification is asserted here.
+In the [local-reopen example](../examples/qia-local-reopen.md), T2 is waiting on T1's reproduction of the moved balloon. Reopen the synthetic drawing, compare saved and rendered positions, and record the checked candidate and result.
 
 Return results in the [review-packet format](specs/README.md#return-a-review-packet). Keep durable feature evidence in its activity.md and current state in PROJECT_STATE.md only when a task explicitly authorizes those writes.
 

@@ -2,15 +2,15 @@
 
 Give the agent an outcome, relevant files or symptom, scope, and a way to recognize success. Plain language works in each client. The [shortcut catalogue](../../SHORTCUTS.md) is optional.
 
-| Situation | Fictional Trail Log request |
+| Situation | Hypothetical QIA request |
 | --- | --- |
-| Investigate a bug | “Packed items lose their checkmarks after restart. Reproduce with a two-item list and one checked item. Show where the stored and restored values first differ.” |
-| Implement an agreed fix | “Fix the confirmed save/load mismatch and its direct callers. Preserve the last saved list on failure. Check restart and retry against the changed candidate.” |
-| Verify or hand off | “Review the diff and actual results. Identify which boundary was exercised, what remains pending, and the next check another session can run.” |
+| Investigate a bug | “A balloon moves after reopening a saved drawing. Reproduce with a synthetic PDF and two balloons. Compare the stored coordinates, restored coordinates, and rendered positions.” |
+| Implement an agreed fix | “Fix the confirmed save/load mismatch and its direct callers. Preserve the last saved drawing and measurements on failure. Check offline reopen and retry.” |
+| Verify or hand off | “Report whether the offline relaunch restored both balloons and their measurements. Include the checked candidate, which storage boundary was exercised, and the next pending check.” |
 
 ## When the product decision is still open
 
-Use one short brief: who has the problem, what they do today, what evidence supports a change, and what the owner needs to decide. Separate observed facts from assumptions. For example, before adding shared packing lists to Trail Log, find out how hikers coordinate packing today. A confirmed persistence bug already has a reproduction path.
+Use one short brief covering who has the problem, what they do today, the available evidence, and the decision the owner needs to make. Before proposing shared QIA projects, find out how quality engineers hand off a drawing and its measurements today. For a reported local-reopen bug, start with the reproducible save and reopen steps.
 
 The upstream PM pack offers these optional methods. They can inform a brief without installing a plugin.
 

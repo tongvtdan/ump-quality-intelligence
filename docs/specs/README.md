@@ -21,7 +21,7 @@ Do not maintain another issue-status ledger in tasks.md. Its verification state 
 
 ## Create a bundle
 
-Create one folder directly under docs/specs/ using a descriptive feature slug. Copy [Trail Log offline save](trail-log-offline-save/requirements.md) as an explicitly fictional example, then replace its facts. A bundle contains exactly one of requirements.md or bugfix.md, plus design.md, tasks.md, and activity.md.
+Create one folder directly under `docs/specs/` using a descriptive feature slug. Use the [hypothetical QIA local-reopen bundle](qia-local-reopen-example/requirements.md) as a format reference and write the actual feature facts. A bundle contains exactly one of requirements.md or bugfix.md, plus design.md, tasks.md, and activity.md.
 
 In requirements.md, use H2 headings R1, R2, and so on. Under each heading include one Behavior: paragraph and one Acceptance: paragraph, each beginning on its own line. State observable behavior and a concrete acceptance check. Include normal, boundary, and realistic failure paths. Resolve consequential ambiguity before implementation; preserve accepted intent rather than rewriting it to fit a bug.
 
@@ -29,7 +29,7 @@ For bugfix.md, record current behavior/reproducer, expected behavior, and behavi
 
 ## Technical design
 
-Reference every requirement using an ordinary local Markdown link, for example [R1](trail-log-offline-save/requirements.md#r1). Inside a bundle, link to its own requirements.md or bugfix.md. Include owning paths/interfaces, data flow, persistence/migration boundaries, failure states, and checks. For UI changes link to the root visual guide.
+Reference every requirement using an ordinary local Markdown link, for example [R1](qia-local-reopen-example/requirements.md#r1). Inside a bundle, link to its own requirements.md or bugfix.md. Include owning paths/interfaces, data flow, persistence/migration boundaries, failure states, and checks. For UI changes link to the root visual guide.
 
 Traceability/evidence references must be ordinary clickable links. Code-formatted examples, escaped bracket text, and image labels are not requirement or evidence links.
 
@@ -74,7 +74,7 @@ Append dated decisions and attempts; do not rewrite history. A verified run reco
 - Result: PASS, FAIL, or PENDING.
 - Observation: actual output, exit code where applicable, expected-versus-observed behavior, and artifact links.
 
-A task marked PASS must link to its own PASS evidence record and have passing dependencies. Do not substitute "tests passed" for the actual procedure/result. Preserve failed attempts when a later attempt succeeds. Never copy fictional results, secrets, raw patient/sensor data, or unrelated private details.
+A task marked PASS must link to its own PASS evidence record and have passing dependencies. Record the actual procedure and result, and preserve failed attempts when a later attempt succeeds. Use synthetic fixtures and keep fictional results, secrets, customer drawings, templates, and measurements out of evidence.
 
 ## Return a review packet
 

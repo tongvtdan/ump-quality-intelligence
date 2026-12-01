@@ -1,30 +1,30 @@
-# Guardrail examples using a fictional project
+# Guardrail examples for QIA
 
-Trail Log is a fictional offline packing-checklist app. These examples illustrate decisions, not implemented features or actual verification.
+These examples use the [hypothetical QIA local-reopen scenario](../../examples/qia-local-reopen.md).
 
 ## Hidden assumptions
 
-Weak approach: change list persistence without checking empty lists, corrupt saved data, or interrupted saves.
+Weak approach: change how drawings reopen without checking a drawing with zero characteristics or an interrupted save.
 
-Better approach: trace save/load and define expected behavior for each failure case before editing. Preserve the last saved list on a failed write; label unchecked cases PENDING.
+Better approach: trace how the workspace saves and restores a drawing. Define what the inspector sees after a failed write and mark unchecked cases PENDING.
 
 ## Unnecessary abstraction
 
-Weak approach: add a plugin registry for future checklist formats when only plain checklist items exist.
+Weak approach: add a plugin registry for future storage adapters to fix one local snapshot.
 
-Better approach: keep the existing small repository interface. Add a new abstraction only when actual callers and complexity justify it; no arbitrary count of examples automatically warrants one.
+Better approach: work within the local project store and its direct caller. Add an abstraction only when actual callers need it.
 
 ## Unrelated refactoring
 
-Weak approach: fix packed flags while renaming unrelated widgets and reorganizing feature folders.
+Weak approach: fix a balloon that moves on reopen while renaming unrelated components.
 
-Better approach: change save/load mapping and its direct caller, verify restart behavior, and report unrelated cleanup separately.
+Better approach: trace the saved and decoded coordinates to their rendered position. Fix the first boundary that introduces the mismatch and verify an offline relaunch.
 
 ## Verifiable goals
 
 Weak approach: "make saving more reliable."
 
-Better approach: "a two-item list keeps packed flags after restart; a failed save retains the last saved list and exposes Retry." Record actual reproduction and check results before claiming PASS.
+Better approach: “Two balloons and their measurements survive an offline relaunch. A failed save preserves the previous snapshot and offers Retry.” Record the result for each check before claiming PASS.
 
 ## Architectural boundaries
 
@@ -46,6 +46,6 @@ Better approach: keep shared rules in AGENTS.md. Import it from the Claude Code 
 
 ## Evidence honesty
 
-Weak approach: copy a sample flutter test command and report it passed.
+Weak approach: copy a placeholder browser test command and report a successful relaunch.
 
-Better approach: run only configured commands against real files, record the output, and report unperformed checks as PENDING. The fictional walkthrough is not test evidence.
+Better approach: run the configured checks and record their output. Keep the browser relaunch PENDING until it is observed against the candidate.

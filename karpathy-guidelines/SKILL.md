@@ -5,7 +5,7 @@ description: Behavioral guardrails for AI coding work. Use when writing, reviewi
 
 # Karpathy Guidelines
 
-Use this skill as a quality gate for non-trivial `<Project Name>` coding, debugging, refactoring, review, or architecture work. Bias toward explicit assumptions, simple code, surgical diffs, and verified outcomes.
+Use this skill for non-trivial QIA coding, debugging, refactoring, review, or architecture work. State assumptions, keep changes focused, and verify the outcome.
 
 ## Operating Loop
 
@@ -41,4 +41,4 @@ Derive checks from the behavior the user needs. Record what was exercised and ke
 
 ## Examples
 
-Use the [Trail Log examples](references/examples.md) for focused changes, boundary checks, and evidence.
+Use the [QIA examples](references/examples.md) for focused changes, boundary checks, and evidence.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate this template repository without installing packages."""
+"""Validate QIA documentation without installing packages."""
 
 from pathlib import Path
 import re
@@ -11,16 +11,16 @@ REQUIRED = (
     "AGENTS.md", "CODEX.md", "CLAUDE.md", "GEMINI.md", "CHAT_NAMING.md", "PROJECT_STATE.md",
     "SHORTCUTS.md", "SPEC.md", "DESIGN.md", "WORKFLOW.md", "README.md",
     "app/AGENTS.md", "docs/delivery/reusable-requests.md",
-    "docs/delivery/development-team.md", "examples/trail-log.md",
+    "docs/delivery/development-team.md", "examples/qia-local-reopen.md",
     "karpathy-guidelines/SKILL.md", "karpathy-guidelines/references/examples.md",
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug_report.md",
     ".github/ISSUE_TEMPLATE/feature_request.md", ".github/workflows/ci.yml.example",
     ".github/workflows/validate-template.yml", "scripts/validate_template.py",
     "docs/specs/README.md", "docs/automation.md",
-    "docs/specs/trail-log-offline-save/requirements.md",
-    "docs/specs/trail-log-offline-save/design.md",
-    "docs/specs/trail-log-offline-save/tasks.md",
-    "docs/specs/trail-log-offline-save/activity.md",
+    "docs/specs/qia-local-reopen-example/requirements.md",
+    "docs/specs/qia-local-reopen-example/design.md",
+    "docs/specs/qia-local-reopen-example/tasks.md",
+    "docs/specs/qia-local-reopen-example/activity.md",
     "tests/test_validate_template.py",
 )
 LINK = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^\s)]+)(?:\s+[\"'][^\n]*?[\"'])?\)")

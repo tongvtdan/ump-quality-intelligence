@@ -1,1 +1,17 @@
 __pycache__/
+.DS_Store
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.local
+.vercel/
+supabase/.temp/
+.claude/settings.local.json
+# Real customer files must never be committed. Synthetic fixtures live in fixtures/synthetic/.
+*.xlsx
+*.xls
+*.pdf
+!fixtures/synthetic/**

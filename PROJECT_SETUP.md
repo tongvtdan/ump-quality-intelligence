@@ -23,12 +23,10 @@ If a linked source is inaccessible, record it as supplied but unread and ask for
 - In [WORKFLOW.md](WORKFLOW.md), record the selected tracker and status authority, or “local request.” A supplied link identifies a source. Creating issues, posting comments or changing board state requires authority for that action.
 - Return one ready-to-use first request with its acceptance check. Use [project state](PROJECT_STATE.md) when handing off unfinished work. Reuse the recorded answers in later sessions and revisit them when the project changes.
 
-## Fictional Trail Log example
+## QIA setup record
 
-**Owner:** “The code is in this local checkout, under `app/`. We keep tasks in the Trail Log project in Linear. Our brief is `docs/product-brief.md`. First priority is keeping packed items checked after restart. Cloud sync can wait.”
+The QIA checkout owns the implementation and the [PRD](PRD.md) owns product scope. The confirmed tracker is GitHub Project #17. Work starts from local requests until the board's Status field and options are verified. See the [project instructions](AGENTS.md) and [workflow](WORKFLOW.md).
 
-**Setup result:** Record the checkout and brief in the project instructions, and Linear as the status authority in the workflow. Read the brief if available and inspect the app for its real commands. The example names a hypothetical file and tracker.
+The next step in M0 is to confirm the stack and define the workspace and CI checks. The [project state](PROJECT_STATE.md) records the open decisions.
 
-**First request:** “Reproduce packed items losing their checkmarks after restart. Save a two-item list with one item checked, restart the app, and compare the stored and restored flags. Report the first difference.” The expected result is the same two items with only the original item checked.
-
-**Starting from scratch instead:** “I only have this folder. Trail Log helps hikers keep a packing list offline. No tracker or PRD yet.” Record that sentence as the brief and the local request as the tracker. Propose the first slice: save and reopen one checklist locally. Acceptance is restoring the same item and its checked state after reopening.
+The [local-reopen walkthrough](examples/qia-local-reopen.md) shows how a future QIA request would turn into a verifiable task.
