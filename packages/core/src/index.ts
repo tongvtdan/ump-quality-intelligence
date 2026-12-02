@@ -7,3 +7,6 @@ export type {
   InspectionStatus,
   OverallInspectionStatus,
 } from "./inspection/status";
+export { missingOccurrences } from "./occurrences/completeness";
+export type { InspectionOccurrence } from "./occurrences/completeness";
+export { ARCSECONDS_PER_DEGREE, parseAngleToArcseconds } from "./units/angles";
