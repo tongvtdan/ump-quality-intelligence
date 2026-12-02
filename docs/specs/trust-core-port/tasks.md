@@ -1,6 +1,6 @@
 # Trust core port tasks
 
-Task contracts for the remaining M1 slices. Verification is PENDING throughout and issue references are UNLINKED. Owner names are recommendations and do not authorize spawning agents.
+Task contracts for the remaining M1 slices. Each task records its verification state and issue reference. Owner names are recommendations and do not authorize spawning agents.
 
 ## T1
 
@@ -21,11 +21,11 @@ Task contracts for the remaining M1 slices. Verification is PENDING throughout a
 - Requirements: [R1](requirements.md#r1)
 - Depends on: none
 - Owner: Codex (writer), Claude (reviewer)
-- Scope: `packages/core/src/units/`. Excludes parsing of tolerance text.
-- Acceptance: Exact conversions and boundary angles pass. An inconsistent dual dimension is rejected.
+- Scope: `packages/core/src/units/` and reuse of the existing inspection tolerance grammar. Full drawing-text parsing belongs to T3.
+- Acceptance: Exact conversions and boundary angles pass. An inconsistent dual dimension is rejected. Tolerance conversion preserves signs and limits within rounding, and rejects unreadable tolerance syntax.
 - Check: `corepack pnpm test` with the converted unit suites.
-- Verification state: PENDING
-- Evidence: PENDING
+- Verification state: PASS
+- Evidence: [E4 independent review](activity.md#e4) for E3 snapshot `781431a7e62e`, including the nonblocking overflow finding.
 - Issue: UNLINKED
 
 ## T3

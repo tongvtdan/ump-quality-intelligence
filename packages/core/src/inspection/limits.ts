@@ -99,30 +99,53 @@ function singleLimit(text: string): { value: string; kind: "MAX" | "MIN" } | nul
   return { value: match[1]?.trim() ?? "", kind: match[2].toUpperCase() === "MAX" ? "MAX" : "MIN" };
 }
 
-function readOffsets(
-  text: string,
-  read: (value: string) => Decimal | null,
-): [Decimal, Decimal] | null {
-  if (symmetricPrefix.test(text)) {
-    const magnitude = read(text.replace(symmetricPrefix, "").trim());
-    return magnitude === null || magnitude.coefficient < 0n ? null : [scaleDecimal(magnitude, -1n), magnitude];
+type OffsetSign = "+" | "-" | "";
+
+interface SignedOffset {
+  value: Decimal;
+  sign: OffsetSign;
+}
+
+type ParsedTolerance =
+  | { kind: "limit"; bound: "MAX" | "MIN"; value?: Decimal }
+  | { kind: "symmetric"; magnitude: Decimal }
+  | { kind: "offsets"; first: SignedOffset; second?: SignedOffset };
+
+function readSignedOffset(text: string, unit: string | undefined): SignedOffset | null {
+  if (geometryPrefix.test(text)) return null;
+  const value = readMeasurement(text, unit);
+  if (value === null) return null;
+  const start = text[0];
+  return { value, sign: start === "+" || start === "-" ? start : "" };
+}
+
+export function readTolerance(text: string, unit: string | undefined): ParsedTolerance | null {
+  const limit = singleLimit(text);
+  if (limit) {
+    if (!limit.value) return { kind: "limit", bound: limit.kind };
+    const measurement = readSignedOffset(limit.value, unit);
+    return measurement && { kind: "limit", bound: limit.kind, value: measurement.value };
   }
 
-  const offsetValue = read(text);
-  if (offsetValue !== null) {
-    if (text.startsWith("+")) return [zeroDecimal, offsetValue];
-    if (text.startsWith("-")) return [offsetValue, zeroDecimal];
-    return [scaleDecimal(offsetValue, -1n), offsetValue];
+  if (symmetricPrefix.test(text)) {
+    const measurement = readSignedOffset(text.replace(symmetricPrefix, "").trim(), unit);
+    if (measurement === null || measurement.value.coefficient < 0n) return null;
+    return { kind: "symmetric", magnitude: measurement.value };
+  }
+
+  const single = readSignedOffset(text, unit);
+  if (single) {
+    return single.sign
+      ? { kind: "offsets", first: single }
+      : { kind: "symmetric", magnitude: single.value };
   }
 
   const parts = text.includes("/") ? text.split("/") : separatedOffsets.exec(text)?.slice(1);
   if (parts?.length !== 2) return null;
-  const [first, second] = parts.map((part) => part.trim());
-  const a = read(first);
-  const b = read(second);
-  if (a === null || b === null) return null;
-  if ((a.coefficient !== 0n && !/^[+-]/.test(first)) || (b.coefficient !== 0n && !/^[+-]/.test(second))) return null;
-  return [a, b];
+  const [first, second] = parts.map((part) => readSignedOffset(part.trim(), unit));
+  if (first === null || second === null) return null;
+  if ((!first.sign && first.value.coefficient !== 0n) || (!second.sign && second.value.coefficient !== 0n)) return null;
+  return { kind: "offsets", first, second };
 }
 
 export function getLimits(spec: InspectionSpec | null | undefined): InspectionLimits {
@@ -130,24 +153,27 @@ export function getLimits(spec: InspectionSpec | null | undefined): InspectionLi
   const unit = inspectionUnit(spec);
   const nominal = textOf(spec.nominal);
   const tolerance = textOf(spec.tolerance);
+  const parsed = readTolerance(tolerance, unit);
+  const scale = isAngleUnit(unit) ? ARCSECONDS_PER_DEGREE : 1n;
 
   const nominalLimit = singleLimit(nominal);
-  const toleranceLimit = singleLimit(tolerance);
-  const limit = toleranceLimit ?? nominalLimit;
-  if (limit) {
-    if (toleranceLimit && geometryPrefix.test(toleranceLimit.value)) return blankLimits();
-    if (nominalLimit && tolerance && (toleranceLimit?.kind !== nominalLimit.kind || toleranceLimit.value)) {
+  if (parsed?.kind === "limit" || nominalLimit) {
+    const toleranceLimit = parsed?.kind === "limit" ? parsed : null;
+    if (nominalLimit && tolerance && (toleranceLimit?.bound !== nominalLimit.kind || toleranceLimit.value)) {
       return blankLimits();
     }
-    const value = parseMeasurement(limit.value || nominalLimit?.value || nominal, unit);
-    if (value === null) return blankLimits();
-    return limit.kind === "MAX" ? { usl: value, lsl: "" } : { usl: "", lsl: value };
+    const value = toleranceLimit?.value
+      ? decimalToNumber(toleranceLimit.value, scale)
+      : parseMeasurement(nominalLimit?.value || nominal, unit);
+    if (value === null || !Number.isFinite(value)) return blankLimits();
+    return (toleranceLimit?.bound ?? nominalLimit?.kind) === "MAX" ? { usl: value, lsl: "" } : { usl: "", lsl: value };
   }
 
   const nominalValue = readMeasurement(nominal, unit);
-  const offsets = readOffsets(tolerance, (text) => geometryPrefix.test(text) ? null : readMeasurement(text, unit));
-  if (nominalValue === null || !offsets) return blankLimits();
-  const scale = isAngleUnit(unit) ? ARCSECONDS_PER_DEGREE : 1n;
+  if (nominalValue === null || !parsed) return blankLimits();
+  const offsets = parsed.kind === "symmetric"
+    ? [scaleDecimal(parsed.magnitude, -1n), parsed.magnitude]
+    : [parsed.first.value, parsed.second?.value ?? zeroDecimal];
   const [a, b] = offsets.map((offset) => decimalToNumber(addDecimals(nominalValue, offset), scale));
   if (!Number.isFinite(a) || !Number.isFinite(b)) return blankLimits();
   return { lsl: Math.min(a, b), usl: Math.max(a, b) };
