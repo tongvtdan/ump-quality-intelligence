@@ -2,6 +2,24 @@
 
 Update this record when another session needs to continue. A finished one-step change can use the normal review response. Link detailed attempts in the active feature or issue.
 
+## Active handoff
+
+2 December 2026, local macOS arm64. The reviewed QIA [T2 units](docs/specs/trust-core-port/tasks.md#t2) are in commit `9eac577d7239f143e8578cbae54db034abee9fc6` on local `develop` and `feature/m1-units` for [QIA-02](https://github.com/tongvtdan/ump-quality-intelligence/issues/2). The committed code and tests match snapshot `781431a7e62e`. The [E4 review](docs/specs/trust-core-port/activity.md#e4) closed all four tolerance findings and cleared the review gate for [T3 dimension parsing](docs/specs/trust-core-port/tasks.md#t3).
+
+On Node 24.22.0 and pnpm 11.8.0, type-check, 298 application tests, Vite build, template validation, 41 documentation tests, and `git diff --check` passed. The review recorded a nonblocking P3 finding. An extreme direct linear conversion can return `Infinity`, and the resulting inspection row stays `OPEN`.
+
+The first hosted application CI run passed on [draft PR #4](https://github.com/tongvtdan/ump-quality-intelligence/pull/4) for [QIA-01](https://github.com/tongvtdan/ump-quality-intelligence/issues/1). The PR targets `main` from `develop` at `11625986dcd9fb0ee8090d86363afa2e5e35de57`. The hosted job checked out proposed merge SHA `b99a9cc7432bf9970024415689bbf7d003cb2c95`. Both [lint-test-build](https://github.com/tongvtdan/ump-quality-intelligence/actions/runs/46837357780) and [template validation](https://github.com/tongvtdan/ump-quality-intelligence/actions/runs/46837357628) passed.
+
+The hosted result is recorded in QIA-01. Dan authorized a local merge and reserved the push. Local `develop` fast-forwarded from `1162598` to reviewed commit `9eac577` and is one commit ahead of `origin/develop`. Dan will push `develop` when ready.
+
+**Resume prompt.** After Dan pushes local `develop`, verify GitHub has reviewed QIA-02 commit `9eac577`. Verify draft PR #4 picked up the new head and report the hosted checks for that head. Keep the PR in draft.
+
+## GitHub tracker handoff
+
+2 December 2026. [Project #17](https://github.com/users/tongvtdan/projects/17) tracks three open issues. [QIA-01](https://github.com/tongvtdan/ump-quality-intelligence/issues/1) is `Ready`, [QIA-02](https://github.com/tongvtdan/ump-quality-intelligence/issues/2) is `In progress`, and [QIA-03](https://github.com/tongvtdan/ump-quality-intelligence/issues/3) is `Ready`. The board statuses were applied on GitHub and verified with `gh project item-list 17 --owner tongvtdan --format json`.
+
+## Previous handoff
+
 | Field | Current work |
 | --- | --- |
 | Updated / environment | 1 December 2026, local QIA checkout on macOS arm64 with Node 24.22.0 and pnpm 11.8.0 |
@@ -34,7 +52,7 @@ Update this record when another session needs to continue. A finished one-step c
 | 1 | **Short name and prefix.** QIA (Quality Intelligence Assistant). Quote Intelligence stays UQI. | **Decided.** Chat and issue prefix is `QIA-NN`, confirmed by Dan on 1 December 2026 ("QIA-NN is ok"). | Done. |
 | 2 | **License.** | **Decided: MIT** (Dan, 1 December 2026). `LICENSE` committed. | Done. |
 | 3 | **Ownership of ported code.** | **Confirmed by Dan, 1 December 2026:** it is his code. | Porting may start at M1 once the strip list is applied. |
-| 4 | **Tracker.** [GitHub Project #17](https://github.com/users/tongvtdan/projects/17). | **Confirmed by Dan, 1 December 2026.** Status field options still unread. | Read the options before creating issues. |
+| 4 | **Tracker.** [GitHub Project #17](https://github.com/users/tongvtdan/projects/17). | **Confirmed by Dan, 1 December 2026.** Verified Status options are `Backlog`, `Ready`, `In progress`, `In review`, and `Done`. | Board statuses verified for the three open issues. |
 | 5 | **Stack.** TypeScript, pnpm monorepo, React 19, Vite, Vitest, Playwright. | **Approved by Dan on 1 December 2026.** [Architecture](docs/architecture/overview.md) | Spreadsheet library remains a separate spike. |
 | 6 | **Project file format** (`.qiproj`). | Accept a zip of JSON plus the original PDF. | Blocks local persistence design. |
 | 7 | **Hosting and support model.** Pure open-source, or a hosted edition later. | Defer. Start pure open-source, local-first. | Affects license choice if a hosted edition is planned. |
