@@ -1,0 +1,19 @@
+{
+  "name": "@qia/export",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./pdf": "./src/pdf/index.ts",
+    "./xlsx": "./src/xlsx/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@qia/core": "workspace:*",
+    "write-excel-file": "4.1.1"
+  }
+}

@@ -17,10 +17,10 @@ Dan approved the base stack on 1 December 2026. M0 establishes the workspace and
 | Language | TypeScript, strict | Plain JS as in QC Assistant | Approved. Core and web have separate compiler settings. |
 | Package manager and layout | pnpm workspace monorepo | Single package | Approved. Node and pnpm versions are pinned. |
 | UI | React 19 + Vite | Svelte, vanilla | Approved. The browser shell lives in `apps/web`. |
-| State | Feature-scoped stores around the core | One flat `App.jsx` state | Rewrite. Choose the library in the first UI ADR. |
+| State | Component-local React state for the drawing viewer | One flat `App.jsx` state | Implemented for M2 T1. Revisit as the inspection workflow grows. [Viewer design](../specs/local-inspection/design.md) |
 | Tests | Vitest for core and export, Playwright for browser flows | Ad hoc Node scripts | Approved. M0 runs Vitest. Add Playwright with the first browser workflow. |
 | PDF render and text | `pdfjs-dist` (Apache-2.0) | | Keep. |
-| PDF export | `pdf-lib` (MIT), with a fallback plan | | Keep, review maintenance risk. |
+| PDF export | `@cantoo/pdf-lib` (MIT) | `pdf-lib` 1.17.1 brought in a transitive Zlib license. | Implemented for M2. See the [artifact and dependency checks](../specs/local-inspection/activity.md#e13). |
 | Spreadsheet | Decide by spike: SheetJS CE or ExcelJS | | **Open.** Spike on template fidelity. |
 | OCR | `tesseract.js`, self-hosted assets | | Keep, later milestone. |
 | Local storage | IndexedDB, plus project file export and import | | Rewrite. |
@@ -85,5 +85,4 @@ Entered only by explicitly sharing a project. Requirements, to be settled before
 | --- | --- | --- |
 | Spreadsheet template library by spike | M3 customer template work | Dan, with spike evidence |
 | Project file format (`.qiproj`) | persistence work | Dan |
-| UI state approach | first UI slice | Dan |
 | Cloud sharing model | any cloud work | Dan |

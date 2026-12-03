@@ -14,6 +14,7 @@ import { decimalToNumber, type Decimal } from "./decimal";
 import { readStrictNumber as readNumber } from "./number";
 
 export const MM_PER_INCH = 25.4;
+export const linearConversionPlaces = { MM: 3, IN: 4 } as const;
 
 export type LinearUnit = "MM" | "IN";
 export type UnitSystem = "metric" | "inch";
@@ -46,8 +47,8 @@ export function convertLinearValue(
   const to = readUnit(toUnit);
   if (from === to && (from === "MM" || from === "IN")) return num;
 
-  if (from === "MM" && to === "IN") return Number((num / MM_PER_INCH).toFixed(decimals ?? 4));
-  if (from === "IN" && to === "MM") return Number((num * MM_PER_INCH).toFixed(decimals ?? 3));
+  if (from === "MM" && to === "IN") return Number((num / MM_PER_INCH).toFixed(decimals ?? linearConversionPlaces.IN));
+  if (from === "IN" && to === "MM") return Number((num * MM_PER_INCH).toFixed(decimals ?? linearConversionPlaces.MM));
   return null;
 }
 

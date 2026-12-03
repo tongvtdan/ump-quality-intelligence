@@ -6,7 +6,7 @@ Start with the authorized request. A local change can go from a request to a rev
 | --- | --- |
 | Tracking | GitHub repository `tongvtdan/ump-quality-intelligence` with [GitHub Project #17](https://github.com/users/tongvtdan/projects/17). The project's Status field and options have not been read yet, so they are unconfirmed. Until Dan confirms, work from local requests and do not create issues or change board state. |
 | Base branch | `main` for new work. Do not push or open a PR without Dan's confirmation. |
-| Required checks and reviewers | Run **Validate template** and the application CI commands for workspace changes. The first hosted application run is pending. A change to inspection math or exports needs a second reviewer. No branch protection has been verified. |
+| Required checks and reviewers | Run **Validate template** and the application CI commands for workspace changes. A change to inspection math or exports needs a second reviewer. No branch protection has been verified. |
 
 ## Branch ownership
 

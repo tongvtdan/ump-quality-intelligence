@@ -23,6 +23,9 @@ Projectless chats use a concise descriptive title with no prefix or sequence.
 | --- | --- | --- | --- | --- |
 | 01 | Codex | QIA-X-01 \| Project Setup and M0 Foundation | Dan confirmed the first assignment on 1 December 2026. Saved title verified in VS Code session history. | Verified |
 | 02 | Codex | QIA-X-02 \| M1 Inspection Limits and Status | Dan assigned 02 in the M1 chat on 1 December 2026. Saved title verified in the VS Code chat header and session history. The local Codex index shows `Implement QIA M1 inspection status`. | Verified |
+| 03 | UNKNOWN | UNKNOWN title | Dan reported on 3 December 2026 that numbering had reached QIA-X-04. Title and environment not inventoried. | Recorded from Dan's report |
+| 04 | UNKNOWN | UNKNOWN title | Dan reported on 3 December 2026 that QIA-X-04 is the highest assigned number. Title and environment not inventoried. | Recorded from Dan's report |
+| 05 | Claude Code | QIA-X-05 \| M2 PRD Review and T2 Goal | Dan assigned 05 in this chat on 3 December 2026. This chat continued from a Codex handoff transcript. Saved title not yet verified. | Reserved |
 
 When upgrading, retain every existing assignment and reservation, including its evidence. Keep the existing ledger authoritative until any transfer is reconciled.
 

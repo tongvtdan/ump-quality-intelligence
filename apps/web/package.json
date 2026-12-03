@@ -10,6 +10,10 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@qia/core": "workspace:*",
+    "@qia/export": "workspace:*",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

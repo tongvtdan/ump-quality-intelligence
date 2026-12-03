@@ -1,19 +1,7 @@
 // Adapted from src/lib/exporters.js at e22fb30.
 import { ARCSECONDS_PER_DEGREE, parseAngleToArcseconds } from "../units/angles";
 import { addDecimals, decimalToNumber, readDecimalToken, scaleDecimal, zeroDecimal, type Decimal } from "../units/decimal";
-
-type Reading = number | string | null | undefined;
-
-interface DimensionSpec {
-  nominal?: Reading;
-  tolerance?: Reading;
-  unit?: string;
-}
-
-export interface InspectionSpec extends DimensionSpec {
-  type?: "dimension" | "gdt" | "note" | "visual";
-  dual?: DimensionSpec | null;
-}
+import type { DimensionSpec, InspectionSpec, Reading } from "../model/characteristic";
 
 export interface InspectionLimits {
   usl: number | "";
@@ -25,7 +13,7 @@ export interface DualInspectionLimits {
   dual: (InspectionLimits & { unit: string }) | null;
 }
 
-const decimal = String.raw`(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?`;
+export const decimal = String.raw`(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?`;
 const linearReading = new RegExp(String.raw`^(?:[Ø∅R]\s*)?([+-]?)\s*(${decimal})\s*(MM|IN|")?$`, "i");
 const degreeReading = new RegExp(String.raw`^([+-]?)\s*(${decimal})(?:\s*(?:°|deg))?$`, "i");
 const offset = String.raw`[+-]?\s*${decimal}`;
@@ -41,13 +29,20 @@ function textOf(value: Reading): string {
 export function inspectionUnit(spec: DimensionSpec): string | undefined {
   if (spec.unit?.trim()) return spec.unit.trim().toUpperCase();
 
-  for (const value of [spec.nominal, spec.tolerance]) {
+  const firstOffset = textOf(spec.tolerance).split("/", 1)[0];
+  for (const value of [spec.nominal, spec.tolerance, firstOffset]) {
     const text = textOf(value).replace(/(?:^|\s+)(?:MAX|MIN)$/i, "");
     if (angularNotation.test(text)) return "°";
-    const suffix = /\d\s*(MM|IN|")$/i.exec(text)?.[1];
+    const suffix = /\d[.,]?\s*(MM|IN|")$/i.exec(text)?.[1];
     if (suffix) return suffix === '"' ? "IN" : suffix.toUpperCase();
   }
   return undefined;
+}
+
+export function inspectionDualUnits(spec: InspectionSpec): [string, string] {
+  const primary = inspectionUnit(spec);
+  const secondary = spec.dual && inspectionUnit(spec.dual);
+  return [primary ?? (secondary === "MM" ? "IN" : "MM"), secondary ?? (primary === "IN" ? "MM" : "IN")];
 }
 
 function isAngleUnit(unit: string | undefined): boolean {
@@ -82,6 +77,11 @@ export function parseMeasurement(value: Reading, unit?: string): number | null {
   return Number.isFinite(number) ? number : null;
 }
 
+export function parseSampleMeasurement(value: Reading, unit?: string): number | null {
+  if (!unit && inspectionUnit({ nominal: value })) return null;
+  return parseMeasurement(value, unit);
+}
+
 export function parseNumber(value: Reading, unit?: string): number | null {
   if (typeof value === "number") return parseMeasurement(value);
   const text = textOf(value).replace(/(?:^|\s+)(?:MAX|MIN)$/i, "").replace(symmetricPrefix, "").trim();
@@ -99,16 +99,26 @@ function singleLimit(text: string): { value: string; kind: "MAX" | "MIN" } | nul
   return { value: match[1]?.trim() ?? "", kind: match[2].toUpperCase() === "MAX" ? "MAX" : "MIN" };
 }
 
+export function nominalMeasurementText(value: Reading): string {
+  const text = textOf(value);
+  return singleLimit(text)?.value ?? text;
+}
+
+export function parseNominal(value: Reading, unit?: string): number | null {
+  return parseMeasurement(nominalMeasurementText(value), unit);
+}
+
 type OffsetSign = "+" | "-" | "";
 
 interface SignedOffset {
   value: Decimal;
   sign: OffsetSign;
+  text: string;
 }
 
 type ParsedTolerance =
-  | { kind: "limit"; bound: "MAX" | "MIN"; value?: Decimal }
-  | { kind: "symmetric"; magnitude: Decimal }
+  | { kind: "limit"; bound: "MAX" | "MIN"; value?: Decimal; text?: string }
+  | { kind: "symmetric"; magnitude: Decimal; text: string }
   | { kind: "offsets"; first: SignedOffset; second?: SignedOffset };
 
 function readSignedOffset(text: string, unit: string | undefined): SignedOffset | null {
@@ -116,7 +126,7 @@ function readSignedOffset(text: string, unit: string | undefined): SignedOffset 
   const value = readMeasurement(text, unit);
   if (value === null) return null;
   const start = text[0];
-  return { value, sign: start === "+" || start === "-" ? start : "" };
+  return { value, sign: start === "+" || start === "-" ? start : "", text };
 }
 
 export function readTolerance(text: string, unit: string | undefined): ParsedTolerance | null {
@@ -124,20 +134,20 @@ export function readTolerance(text: string, unit: string | undefined): ParsedTol
   if (limit) {
     if (!limit.value) return { kind: "limit", bound: limit.kind };
     const measurement = readSignedOffset(limit.value, unit);
-    return measurement && { kind: "limit", bound: limit.kind, value: measurement.value };
+    return measurement && { kind: "limit", bound: limit.kind, value: measurement.value, text: measurement.text };
   }
 
   if (symmetricPrefix.test(text)) {
     const measurement = readSignedOffset(text.replace(symmetricPrefix, "").trim(), unit);
     if (measurement === null || measurement.value.coefficient < 0n) return null;
-    return { kind: "symmetric", magnitude: measurement.value };
+    return { kind: "symmetric", magnitude: measurement.value, text: measurement.text };
   }
 
   const single = readSignedOffset(text, unit);
   if (single) {
     return single.sign
       ? { kind: "offsets", first: single }
-      : { kind: "symmetric", magnitude: single.value };
+      : { kind: "symmetric", magnitude: single.value, text: single.text };
   }
 
   const parts = text.includes("/") ? text.split("/") : separatedOffsets.exec(text)?.slice(1);
@@ -164,7 +174,7 @@ export function getLimits(spec: InspectionSpec | null | undefined): InspectionLi
     }
     const value = toleranceLimit?.value
       ? decimalToNumber(toleranceLimit.value, scale)
-      : parseMeasurement(nominalLimit?.value || nominal, unit);
+      : parseNominal(nominal, unit);
     if (value === null || !Number.isFinite(value)) return blankLimits();
     return (toleranceLimit?.bound ?? nominalLimit?.kind) === "MAX" ? { usl: value, lsl: "" } : { usl: "", lsl: value };
   }
@@ -179,10 +189,57 @@ export function getLimits(spec: InspectionSpec | null | undefined): InspectionLi
   return { lsl: Math.min(a, b), usl: Math.max(a, b) };
 }
 
+export function hasSpecifiedLimits(spec: DimensionSpec): boolean {
+  return Boolean(textOf(spec.tolerance) || singleLimit(textOf(spec.nominal)));
+}
+
+function printedHalfStep(reading: Reading, fallback: number): number {
+  if (typeof reading !== "string") return fallback;
+  const token = linearReading.exec(reading.trim())?.[2];
+  if (!token) return fallback;
+  const [mantissa, exponent] = token.split(/e/i);
+  const fraction = /[.,](\d*)$/.exec(mantissa)?.[1];
+  if (!fraction?.length && exponent === undefined) return fallback;
+  const halfStep = 0.5 * 10 ** (Number(exponent ?? 0) - (fraction?.length ?? 0));
+  return Number.isFinite(halfStep) ? halfStep : fallback;
+}
+
+export function nominalHalfStep(spec: DimensionSpec, fallback: number): number {
+  const nominal = singleLimit(textOf(spec.nominal))?.value ?? spec.nominal;
+  return printedHalfStep(nominal, fallback);
+}
+
+// Keep nominal rounding separate because it shifts both bounds together.
+export function linearLimitRounding(spec: DimensionSpec, unit: string, fallback: number): {
+  lsl: number;
+  usl: number;
+  usesNominal: boolean;
+} {
+  const parsed = readTolerance(textOf(spec.tolerance), unit);
+  if (parsed?.kind === "limit" && parsed.text !== undefined) {
+    const rounding = printedHalfStep(parsed.text, fallback);
+    return { lsl: rounding, usl: rounding, usesNominal: false };
+  }
+  if (!parsed || parsed.kind === "limit") return { lsl: 0, usl: 0, usesNominal: true };
+
+  const numericTolerance = typeof spec.tolerance === "number" ? spec.tolerance : undefined;
+  if (parsed.kind === "symmetric") {
+    const rounding = printedHalfStep(numericTolerance ?? parsed.text, fallback);
+    return { lsl: rounding, usl: rounding, usesNominal: true };
+  }
+
+  const first = printedHalfStep(numericTolerance ?? parsed.first.text, fallback);
+  const second = parsed.second ? printedHalfStep(parsed.second.text, fallback) : 0;
+  const delta = addDecimals(parsed.first.value, scaleDecimal(parsed.second?.value ?? zeroDecimal, -1n)).coefficient;
+  if (delta < 0n) return { lsl: first, usl: second, usesNominal: true };
+  if (delta > 0n) return { lsl: second, usl: first, usesNominal: true };
+  const rounding = Math.min(first, second);
+  return { lsl: rounding, usl: rounding, usesNominal: true };
+}
+
 export function getDualLimits(spec: InspectionSpec | null | undefined): DualInspectionLimits {
   if (!spec?.dual || !textOf(spec.dual.nominal)) return { primary: getLimits(spec), dual: null };
-  const primaryUnit = inspectionUnit(spec) ?? "MM";
-  const dualUnit = inspectionUnit(spec.dual) ?? "IN";
+  const [primaryUnit, dualUnit] = inspectionDualUnits(spec);
   return {
     primary: { ...getLimits({ ...spec, unit: primaryUnit }), unit: primaryUnit },
     dual: { ...getLimits({ ...spec.dual, type: spec.type, unit: dualUnit }), unit: dualUnit },

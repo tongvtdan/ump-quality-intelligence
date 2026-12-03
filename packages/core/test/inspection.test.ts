@@ -184,6 +184,129 @@ describe("getStatus", () => {
     expect(getStatus({ nominal: "25°", tolerance: "0.13", samples }, 1)).toBe("OK");
   });
 
+  test.each(["25 in", "25 mm", '25"'])("does not accept %s without a resolved specification unit", (sample) => {
+    const characteristic = { nominal: "25", tolerance: "±0.1", samples: { 0: sample } };
+    expect(getStatus(characteristic, 1)).toBe("NG");
+    expect(overallStatus([characteristic], 1)).toBe("FAIL");
+  });
+
+  test.each([["25 mm", "OK"], ["25 in", "NG"]])("evaluates %s with a resolved metric unit", (sample, verdict) => {
+    expect(getStatus({ nominal: "25", tolerance: "±0.1", unit: "MM", samples: { 0: sample } }, 1)).toBe(verdict);
+  });
+
+  test("infers the primary unit from a suffix on the first split offset", () => {
+    const characteristic = { nominal: "25", tolerance: "+0.1 mm/-0.1", samples: { 0: "25.1 mm" } };
+    expect(getStatus(characteristic, 1)).toBe("OK");
+  });
+
+  test.each(["2.000 in", "garbled", ""])("keeps a conflicting or unreadable dual nominal %j OPEN", (nominal) => {
+    const characteristic = {
+      nominal: "25.4 mm", tolerance: "±0.1", samples: { 0: "25.4 mm" },
+      dual: { nominal, unit: "IN", tolerance: "±0.004" },
+    };
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+    expect(overallStatus([characteristic], 1)).toBe("OPEN");
+  });
+
+  test("accepts an in-range reading with a matching dual nominal", () => {
+    const characteristic = {
+      nominal: "Ø25.4 mm", tolerance: "±0.1", samples: { 0: "25.4 mm" },
+      dual: { nominal: '1.000"', tolerance: "±0.004" },
+    };
+    expect(getStatus(characteristic, 1)).toBe("OK");
+    expect(overallStatus([characteristic], 1)).toBe("PASS");
+  });
+
+  test.each([
+    ["25.4 mm MAX", "", "1.000 in", "MIN"],
+    ["25.4 mm", "MIN", "1.000 in MAX", ""],
+    ["25.4 mm", "±0.1", "1.000 in", "±garbled"],
+  ])("keeps unusable dual limits %s %s [%s %s] OPEN", (nominal, tolerance, dualNominal, dualTolerance) => {
+    const characteristic = {
+      nominal, tolerance, samples: { 0: "25.4 mm" },
+      dual: { nominal: dualNominal, tolerance: dualTolerance },
+    };
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+    expect(overallStatus([characteristic], 1)).toBe("OPEN");
+  });
+
+  test("accepts a matching nominal-only secondary", () => {
+    const characteristic = {
+      nominal: "25.4 mm", tolerance: "±0.1", samples: { 0: "25.5 mm" },
+      dual: { nominal: "1.000 in", tolerance: " " },
+    };
+    expect(getStatus(characteristic, 1)).toBe("OK");
+    expect(overallStatus([characteristic], 1)).toBe("PASS");
+  });
+
+  test.each([
+    ["25.4 mm", "+0.1/+0.2", "1.000 in", "-0.010/-0.020", "25.55 mm"],
+    ["1.000 in", "-0.010/-0.020", "25.4 mm", "+0.1/+0.2", "0.985 in"],
+  ])("keeps disjoint dual ranges for %s %s [%s %s] OPEN", (nominal, tolerance, dualNominal, dualTolerance, sample) => {
+    const characteristic = { nominal, tolerance, dual: { nominal: dualNominal, tolerance: dualTolerance }, samples: { 0: sample } };
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+    expect(overallStatus([characteristic], 1)).toBe("OPEN");
+    expect(overallProjectStatus([{ characteristics: [characteristic] }], 1)).toBe("OPEN");
+  });
+
+  test.each([
+    ["25.4 mm", "±1", "1.000 in", "±0.004", "26 mm"],
+    ["1.000 in", "±0.004", "25.4 mm", "±1", "1.004 in"],
+    ["25.4 mm", "MIN", "1.019 in", "MIN", "25.4 mm"],
+    ["25.4 mm", "25.4 mm MAX", "1.000 in", "1.019 in MAX", "25.4 mm"],
+    ["25.4000 mm", "±0.0020", "1.000000 in", "±0.000100", "25.4020 mm"],
+    ["25.4 mm", "±0.0500", "1.00000 in", "±0.00010", "25.449 mm"],
+    ["25.4000 mm", "±0.0020", "1.019000 in", "", "25.4010 mm"],
+  ])("keeps materially different dual limits for %s %s [%s %s] OPEN", (nominal, tolerance, dualNominal, dualTolerance, sample) => {
+    // Each sample is in spec for the primary by itself.
+    const primary = { nominal, tolerance, samples: { 0: sample } };
+    expect(getStatus(primary, 1)).toBe("OK");
+
+    const characteristic = { ...primary, dual: { nominal: dualNominal, tolerance: dualTolerance } };
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+    expect(overallStatus([characteristic], 1)).toBe("OPEN");
+    expect(overallProjectStatus([{ characteristics: [characteristic] }], 1)).toBe("OPEN");
+  });
+
+  test("uses conversion precision for a numeric unilateral tolerance without printed digits", () => {
+    const characteristic = {
+      nominal: 25.4, tolerance: -0.1, unit: "MM", samples: { 0: "25.3 mm" },
+      dual: { nominal: 1, tolerance: "-0.003", unit: "IN" },
+    };
+    expect(getStatus({ ...characteristic, tolerance: "-0.1" }, 1)).toBe("OK");
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+    expect(overallStatus([characteristic], 1)).toBe("OPEN");
+  });
+
+  test.each([
+    ["25.4", "±0.1", "1.000 in", "±0.004", "MM", "25.4 mm", "25.4 in", "25.51 mm"],
+    ["1.000", "±0.004", "25.4 mm", "±0.1", "IN", "1.000 in", "1.000 mm", "1.005 in"],
+  ])("uses the secondary to resolve saved row %s %s [%s %s] to %s", (nominal, tolerance, dualNominal, dualTolerance, unit, valid, wrongUnit, outOfRange) => {
+    const characteristic = { nominal, tolerance, dual: { nominal: dualNominal, tolerance: dualTolerance } };
+    expect(getDualLimits(characteristic).primary.unit).toBe(unit);
+    expect(getStatus({ ...characteristic, samples: { 0: valid } }, 1)).toBe("OK");
+    expect(overallStatus([{ ...characteristic, samples: { 0: valid } }], 1)).toBe("PASS");
+    expect(getStatus({ ...characteristic, samples: { 0: wrongUnit } }, 1)).toBe("NG");
+    expect(getStatus({ ...characteristic, samples: { 0: outOfRange } }, 1)).toBe("NG");
+  });
+
+  test("keeps an explicitly same-unit pair OPEN", () => {
+    const characteristic = {
+      nominal: 25.4, unit: "MM", tolerance: "±0.1", samples: { 0: 25.4 },
+      dual: { nominal: 25.4, unit: "MM" },
+    };
+    expect(getStatus(characteristic, 1)).toBe("OPEN");
+  });
+
+  test("uses millimetres for an unlabeled secondary on an inch characteristic", () => {
+    const characteristic = {
+      nominal: 1, unit: "IN", tolerance: "±0.004", samples: { 0: "1 in" },
+      dual: { nominal: 25.4, tolerance: "±0.1" },
+    };
+    expect(getDualLimits(characteristic).dual).toEqual({ lsl: 25.3, usl: 25.5, unit: "MM" });
+    expect(getStatus(characteristic, 1)).toBe("OK");
+  });
+
   describe.each(["note", "visual"] as const)("%s characteristics", (type) => {
     test.each([
       [{}, 1, "OPEN"],
