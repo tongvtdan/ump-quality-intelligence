@@ -254,3 +254,23 @@ T4 and T5 touched the [web manifest](../../../apps/web/package.json), [workspace
 | Both exports | Later completed download minus session start. At most 15 minutes, with both files opening and matching the two features and readings. | PENDING |
 
 Record the candidate, date and environment, whether the participant met the eligibility criteria, elapsed time at each event, and any stalls or assistance. Use an anonymous participant label. Score each target separately and label any completion that required assistance.
+
+## E22
+
+- Task: T5
+- Timestamp: 3 December 2026, 16:22 ICT (UTC+07:00)
+- Candidate: `develop` at `28fbbc4`, snapshot `38cc37ae174a`, production asset `index-eRL_cOI2.js`. The code and fixture digest match [E21](#e21).
+- Environment: Local macOS arm64, headed Playwright Chromium in a fresh browser context at 1360 × 940 CSS pixels, production assets served on loopback.
+- Procedure: Open the ready app with the E21 task and eligibility confirmation. Start timing only when the participant selects Begin. Capture PDF selection, matching balloon and row appearances, and completed downloads. Ask for facilitator notes after both downloads. Close the temporary browser and server if nobody begins during the four-minute ready window.
+- Result: PENDING
+- Observation: The ready window opened, and the facilitator received the fixture path and start instructions. The observer ended with `participant did not begin`. It recorded no participant, timing events, or downloads. Both PRD timing measures are pending.
+
+## E23
+
+- Task: T5
+- Timestamp: 3 December 2026, 16:24 ICT (UTC+07:00) at start
+- Candidate: `develop` at `28fbbc4`, snapshot `38cc37ae174a`, production asset `index-eRL_cOI2.js`.
+- Environment: Local macOS arm64, fresh headed Chromium 159.0.8154.6 at 1360 × 940 CSS pixels, production assets served on loopback.
+- Procedure: Reopen the [E22](#e22) timed window. Supply the local fixture folder in the task brief. Capture events until both expected reports download or the browser closes.
+- Result: PENDING
+- Observation: The participant selected Begin and checked the eligibility box. The observer captured six balloon and row placements, two on page 1 and four on page 2. The first captured placement appeared 35.45 seconds after Begin. The observer captured no PDF selection event, so that elapsed time cannot score the upload-to-first-balloon target. The browser closed after the last placement at 106.33 seconds. The observer captured neither expected report and received no facilitator notes, so it could not verify both downloads. Whether this was the intended timed attempt or a setup check is awaiting facilitator confirmation.
