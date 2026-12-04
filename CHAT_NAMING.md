@@ -16,11 +16,16 @@ Projectless chats use a concise descriptive title with no prefix or sequence.
 
 - Project / confirmed prefix: QIA (Quality Intelligence Assistant).
 - Confirmation source / date: Dan Tong in the project chat, 1 December 2026: "QIA-NN is ok".
-- Linked platforms, hosts and inventory coverage: unknown until checked.
-- Existing authoritative ledger (if any): unconfigured.
+- Inventory coverage: QIA session history in VS Code on Dan's Mac and the read-only local Codex index, including archived sessions for this checkout. The local index does not cover other hosts or platforms.
+- Authoritative ledger: the assignment table below.
 
 | Number | Environment | Saved title or reservation | Reference / confirmation | State |
 | --- | --- | --- | --- | --- |
+| 01 | Codex | QIA-X-01 \| Project Setup and M0 Foundation | Dan confirmed the first assignment on 1 December 2026. Saved title verified in VS Code session history. | Verified |
+| 02 | Codex | QIA-X-02 \| M1 Inspection Limits and Status | Dan assigned 02 in the M1 chat on 1 December 2026. Saved title verified in the VS Code chat header and session history. The local Codex index shows `Implement QIA M1 inspection status`. | Verified |
+| 03 | UNKNOWN | UNKNOWN title | Dan reported on 3 December 2026 that numbering had reached QIA-X-04. Title and environment not inventoried. | Recorded from Dan's report |
+| 04 | UNKNOWN | UNKNOWN title | Dan reported on 3 December 2026 that QIA-X-04 is the highest assigned number. Title and environment not inventoried. | Recorded from Dan's report |
+| 05 | Claude Code | QIA-X-05 \| M2 PRD Review and T2 Goal | Dan assigned 05 in this chat on 3 December 2026. This chat continued from a Codex handoff transcript. Saved title not yet verified. | Reserved |
 
 When upgrading, retain every existing assignment and reservation, including its evidence. Keep the existing ledger authoritative until any transfer is reconciled.
 

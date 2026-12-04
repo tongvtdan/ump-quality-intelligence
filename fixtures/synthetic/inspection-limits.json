@@ -1,0 +1,26 @@
+[
+  {
+    "case": "missing limits",
+    "characteristic": { "nominal": 10, "samples": { "0": 10 } },
+    "sampleCount": 1,
+    "expectedStatus": "OPEN"
+  },
+  {
+    "case": "incomplete in-spec samples",
+    "characteristic": { "nominal": 10, "tolerance": 0.5, "samples": { "1": 10 } },
+    "sampleCount": 2,
+    "expectedStatus": "OPEN"
+  },
+  {
+    "case": "complete sample exactly at upper limit",
+    "characteristic": { "nominal": 10, "tolerance": 0.5, "samples": { "0": 10.5 } },
+    "sampleCount": 1,
+    "expectedStatus": "OK"
+  },
+  {
+    "case": "out-of-limit sample with another sample missing",
+    "characteristic": { "nominal": 10, "tolerance": 0.5, "samples": { "1": 10.6 } },
+    "sampleCount": 2,
+    "expectedStatus": "NG"
+  }
+]

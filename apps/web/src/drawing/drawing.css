@@ -1,0 +1,244 @@
+:root {
+  --ink: #17212b;
+  --surface: #fff;
+  --workspace: #e8edf1;
+  --line: #b7c4cf;
+  --focus: #155999;
+  --error: #a32020;
+  --success: #186446;
+  --balloon: #992a29;
+  --font: system-ui, sans-serif;
+  --small-text: 0.875rem;
+  --space: 0.5rem;
+  --gutter: 1rem;
+  --table-cell: 0.375rem;
+  --toolbar-control: 2.25rem;
+  --balloon-size: 1.5rem;
+  --cursor-size: 1.875rem;
+  --field-width: 6ch;
+  --tolerance-width: 8ch;
+  --page-height: 75dvh;
+  --frame: 1px solid var(--line);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font);
+}
+
+.drawing-workspace {
+  padding: var(--gutter);
+}
+
+.drawing-actions,
+.drawing-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space) var(--gutter);
+}
+
+.drawing-actions label {
+  display: grid;
+  gap: var(--space);
+}
+
+.project-actions {
+  margin-block-start: var(--space);
+}
+
+.inspection-exports {
+  margin-block-start: var(--space);
+}
+
+.inspection-exports p {
+  margin-block: 0 var(--space);
+}
+
+.drawing-actions :is(button, input),
+.drawing-toolbar button,
+.inspection-panel :is(button, input, select) {
+  font: inherit;
+}
+
+.drawing-workspace button {
+  min-height: var(--toolbar-control);
+}
+
+.drawing-workspace :focus-visible {
+  outline-color: var(--focus);
+}
+
+.drawing-workspace [role="alert"] {
+  color: var(--error);
+}
+
+.inspection-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gutter);
+  margin-block-start: var(--gutter);
+}
+
+.drawing-preview,
+.inspection-panel {
+  border: var(--frame);
+}
+
+.drawing-toolbar {
+  padding: var(--space);
+  border-block-end: var(--frame);
+}
+
+.drawing-name {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.drawing-sheet {
+  padding: var(--gutter);
+  background: var(--workspace);
+}
+
+.drawing-page {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.drawing-page[data-placing="true"] {
+  cursor: crosshair;
+}
+
+.drawing-sheet canvas {
+  display: block;
+  max-width: 100%;
+  max-height: var(--page-height);
+  width: auto;
+  height: auto;
+  background: var(--surface);
+}
+
+.placement-help {
+  margin: 0;
+  padding: var(--space);
+  font-size: var(--small-text);
+}
+
+.drawing-markers {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.drawing-balloon,
+.drawing-cursor {
+  position: absolute;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.drawing-balloon {
+  display: grid;
+  place-items: center;
+  min-width: var(--balloon-size);
+  height: var(--balloon-size);
+  padding-inline: var(--table-cell);
+  border: 1px solid var(--surface);
+  background: var(--balloon);
+  color: var(--surface);
+  font-size: var(--small-text);
+  font-weight: 700;
+}
+
+.drawing-cursor {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border: 2px dashed var(--focus);
+}
+
+.inspection-header,
+.sample-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space);
+  padding: var(--space);
+  border-block-end: var(--frame);
+}
+
+.inspection-header {
+  justify-content: space-between;
+}
+
+.inspection-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.inspection-panel > p {
+  margin: var(--space);
+}
+
+.inspection-scroll {
+  overflow: auto;
+}
+
+.inspection-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--small-text);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.inspection-table :is(th, td) {
+  padding: var(--table-cell);
+  border-block-end: var(--frame);
+}
+
+.inspection-table thead {
+  background: var(--workspace);
+}
+
+.inspection-table input {
+  width: var(--field-width);
+}
+
+.inspection-table input[aria-label^="Tolerance"] {
+  width: var(--tolerance-width);
+}
+
+.inspection-verdict {
+  font-weight: 700;
+}
+
+.inspection-verdict[data-verdict="OK"],
+.inspection-verdict[data-verdict="PASS"] {
+  color: var(--success);
+}
+
+.inspection-verdict[data-verdict="NG"],
+.inspection-verdict[data-verdict="FAIL"] {
+  color: var(--error);
+}
+
+.inspection-verdict small {
+  display: block;
+  font-weight: 400;
+}
+
+@media (max-width: 68rem) {
+  .inspection-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

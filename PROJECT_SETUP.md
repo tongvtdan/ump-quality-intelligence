@@ -27,6 +27,6 @@ If a linked source is inaccessible, record it as supplied but unread and ask for
 
 The QIA checkout owns the implementation and the [PRD](PRD.md) owns product scope. The confirmed tracker is GitHub Project #17. Work starts from local requests until the board's Status field and options are verified. See the [project instructions](AGENTS.md) and [workflow](WORKFLOW.md).
 
-The next step in M0 is to confirm the stack and define the workspace and CI checks. The [project state](PROJECT_STATE.md) records the open decisions.
+Dan approved the stack, and the workspace and CI checks are configured. The [project state](PROJECT_STATE.md) records current verification and open decisions.
 
 The [local-reopen walkthrough](examples/qia-local-reopen.md) shows how a future QIA request would turn into a verifiable task.

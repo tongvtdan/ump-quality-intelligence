@@ -15,7 +15,7 @@ Hypothetical design. Check the implemented storage and workspace boundaries befo
 
 Drawing workspace → local project store → browser storage. Reopening follows the reverse path. The workspace owns save feedback. The [proposed pure core](../../architecture/overview.md#package-boundaries) owns geometry and inspection status.
 
-The proposed workspace lives in `apps/web`. Verify the actual adapter and schema before choosing the edit locations.
+The drawing workspace will live in `apps/web`. Verify the actual adapter and schema before choosing the edit locations.
 
 Inspect whether the storage adapter can replace the snapshot atomically. If the project spans multiple records, use one supported transaction for the affected records. Check the committed result in actual browser storage.
 
